@@ -7,39 +7,44 @@ int main() {
   while (n--) {
     int t;
     cin >> t;
-    int numbers[t] = {};
-    for (int i = 0; i < t; i++) {
-      int number;
-      cin >> number;
-      numbers[i] = number;
-    }
-    for (int final = 0; final < t; final++) {
-      int left = final;
-      int right = t - 1;
-
-      while (left < right && numbers[left] == numbers[right]) {
+    long long numbers[t] = {};
+    for (int i = 0; i < t; i++) cin >> numbers[i];
+    int ans = t;
+    for (int start = 0; start < t; start++) {
+      int left = start, right = t - 1;
+      bool ok = true;
+      while (left < right) {
+        if (numbers[left] != numbers[right]) {
+          ok = false;
+          break;
+        }
         left++;
         right--;
       }
-
-      if (left >= right) {
-        cout << final << "\n";
+      if (ok) {
+        ans = start;
         break;
       }
     }
+    cout << ans << "\n";
   }
 }
 /*
- * Link: [رابط المسألة]
+ * Link: https://codeforces.com/group/GMHqerbvsH/contest/729858/problem/H
+ *
  * Pattern: Palindrome / two-pointer
+ *
  * Difficulty Rating: Medium
+ *
  * Key Idea:
- * إنك
+ * See if it palindrome and if not, just add from the "last" the remaining
+ * numbers to become palindrome and finally say how many numbers added
  *
  * Mistake / Edge Case:
- * [إيه الغلطة اللي وقعت فيها أو الحالة الخاصة اللي كانت هتوقع الكود؟]
+ * I thought that I can insert between two numbers and the answers was
+ * correct at the first, but I discovered that you must insert from back only
  *
  * Complexity:
- * - Time: O(?)
- * - Space: O(?)
+ * - Time: O(n^2)
+ * - Space: O(n)
  */
