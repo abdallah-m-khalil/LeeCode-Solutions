@@ -19,3 +19,24 @@ int main() {
     cout << word << "\n";
   }
 }
+/*
+ * Link: https://codeforces.com/group/GMHqerbvsH/contest/729858/problem/I
+ *
+ * Pattern: Strings / 2D Grid Traversal (Implementation)
+ *
+ * Difficulty Rating: Easy
+ *
+ * Key Idea:
+ * Read the 8*8 grid row by row and extract the word from it after removing
+ * dots.
+ *
+ * Mistake / Edge Case:
+ * - Forgetting to reset the `word` string inside the `while (n--)` test
+ * case loop.
+ * - Rows that contain only dots ('.') will simply be skipped without adding
+ * anything, so words shorter than 8 letters are still handled cleanly.
+ *
+ * Complexity:
+ * - Time: O(n)
+ * - Space: O(n)
+ */
